@@ -1,0 +1,119 @@
+<!-- Discente: Antonia Graziely Nobre Moreira -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Controle Sobre Notas de Alunos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+    <div class="container">
+
+        <header class="header">
+            <h1 id="titulo">Gestão Escolar Simplificada</h1>
+            <nav class="nav">
+                <a href="#">Início</a>
+                <a href="#">Sobre</a>
+                <a href="#">Contato</a>
+            </nav>
+        </header>
+
+        <aside class="sidebar">
+            <div class="menu-header">Menu</div>
+            <nav>
+                <ul class="menu-topicos">
+                    <li><a href="/aluno/cadastro">Cadastro Aluno</a></li>
+                    <li><a href="/disciplina/cadastro">Cadastro Disciplina</a></li>
+                    <li><a href="/turma/cadastro">Cadastro Turma</a></li>
+                    <li><a href="/notas/cadastro">Cadastro Notas</a></li>
+                    <li><a href="/notas/relatorio">Relatório Notas</a></li>
+                    <li><a href="/alunos/relatorio">Relatório Alunos</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main">
+
+            <section>
+
+                <h2 id="CadAluno">Cadastro de Alunos</h2>
+
+                <article>
+                    <form class="formAluno">
+
+                        <!---Sessão pessoal a esquerda -->
+                        <div class="coluna dados-aluno1">
+
+                            <h2>Dados Pessoais</h2>
+
+                            <div class="campoNomeEmail">
+                                <label for="nomeAluno">Nome:</label>
+                                <input type="text" id="nomeAluno" placeholder="Digite o nome do aluno" name="nomeAluno"
+                                    required>
+                            </div>
+
+                            <div class="campoNomeEmail">
+                                <label for="email">Email:</label>
+                                <input type="text" id="email" placeholder="Digite o email" name="email" required>
+                            </div>
+                        
+                        </div>
+
+                        <div class="coluna dados-aluno2">
+
+                            <div class="campoOutros">
+                                <label for="numTelefone">Telefone:</label>
+                                <input type="tel" id="numTelefone" placeholder="Digite seu número atual"
+                                    name="numTelefone" pattern="[0-9]{2} [0-9]{4,5}-[0-9]{4}" required>
+                            </div>
+
+                            <div class="campoOutros">
+                                <label for="nascimento">Data de Nascimento:</label>
+                                <input type="date" id="nascimento" name="nascimento" required>
+                            </div>
+
+                            <div class="campoOutros">
+                                <label for="curso">Curso:</label>
+                                <select name="curso" id="curso">
+                                    <option value="RedesDeComputadores">Redes de Computadores</option>
+                                    <option value="CienciadaComputacao">Ciência da Computação</option>
+                                    <option value="EngenhariaDaComputacao">Engenharia da Computação</option>
+                                    <option value="EngenhariaDeSoftware">Engenharia de Software</option>
+                                    <option value="SistemasDeInformacao">Sistemas de Informação</option>
+
+
+                                </select>
+
+                            </div>
+
+                        </div>
+                        
+
+                        <div class="linha-flex botoes">
+                            <button class="buttonAddAluno" type="submit">Adicionar Aluno</button>
+                            <button class="buttonLimpar" type="reset">Limpar Preenchimento</button>
+                        </div>
+                    </form>
+                </article>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            Gestão Escolar Simplificada © 2025 - Antônia Graziely Nobre Moreira
+
+        </footer>
+
+
+        <script src="scriptNotas.js"></script>
+
+
+</body>
+
+</html>

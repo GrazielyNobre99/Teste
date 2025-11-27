@@ -1,0 +1,285 @@
+/*================================
+  1. CONFIGURAÇÕES GLOBAIS / BASE
+================================*/
+
+/* Reset e Configurações de Tipografia do BODY */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Títulos Gerais (H1, H2, H3) */
+h1 {
+    color: #000;
+    text-align: center;
+}
+
+h2,
+h3 {
+    color: #000;
+    text-align: left;
+    margin: 8px;
+}
+
+/* Ítens de Lista (Usado na Sidebar/Menu) */
+ul {
+margin-top: 15px;
+    padding: 0;
+    list-style: none;
+    color: #000000;
+}
+
+li {
+    margin: 1px;
+    padding: 8px;
+    color: #dadada;
+}
+
+
+/* ID: Títulos específicos da Sidebar */
+.menu {
+    color: #000000;
+    text-align: left;
+    margin: 8px;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+#titulo {
+    color: #000000;
+    font-weight: bold;
+}
+
+/*================================
+  2. LAYOUT PRINCIPAL (GRID)
+================================*/
+
+.container {
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+    grid-template-columns: 215px 1fr;
+    grid-template-rows: 60px auto 60px;
+    height: 100vh;
+}
+
+.header {
+    grid-area: header;
+    background: #157283;
+    color: white;
+    /* FLEXBOX */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    /* POSICIONAMENTO */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.sidebar {
+    width: 200px; /* Largura padrão */
+    height: 100vh; /* Altura total da tela */
+    position: fixed; /* Para que ele fique sempre na lateral */
+    top: 0;
+    left: 0;
+    background-color: #198699;
+    color: white;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1); /* Sombra sutil */
+}
+
+
+.main {
+    grid-area: main;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #f4fdff;
+}
+
+.footer {
+    grid-area: footer;
+    background: #157283;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    line-height: 60px;
+    font-weight: bold;
+}
+
+/*================================
+  3. COMPONENTES DE NAVEGAÇÃO
+================================*/
+
+/* FLEXBOX no menu do Header */
+.nav {
+    display: flex;
+    gap: 15px;
+}
+
+.nav a {
+    color: #000000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+}
+
+
+/*================================
+  4. ELEMENTOS DE FORMULÁRIO GERAL
+================================*/
+
+form {
+    width: 100px; 
+    margin: 8px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="float"],
+input[type="tel"],
+input[type="email"], /* Incluindo tipos comuns */
+input[type="date"],
+select { 
+    width: 200%;
+    padding: 5px;
+    margin-bottom: 1px;
+    border: 1px solid #a8a8a8;
+    border-radius: 4px;
+    box-sizing: border-box; /* Adicionado para evitar que padding/border aumentem a largura */
+    background-color: #f4fdff;
+}
+
+
+/*================================
+  5. COMPONENTE: FORMULÁRIO DE CADASTRO (formAluno)
+================================*/
+
+.formAluno {
+    /* 1. Define o container principal como Grid e cria as duas colunas */
+    display: flex;
+    grid-template-columns: 1fr 1fr; 
+    gap: 200px;
+    grid-template-areas: 
+        "aluno aluno"
+        "localizacao localizacao"
+}
+
+/* Atribuição de Áreas */
+.dados-aluno {
+    grid-area: aluno;
+}
+
+.dados-localizacao {
+    grid-area: localizacao;
+}
+
+.linha-botoes {
+    grid-area: botoes;
+    margin-top: 5px;
+    display: flex;
+    justify-content: left;
+    gap: 1px;
+}
+
+/* Estrutura de Campo Individual */
+.campo {
+    margin-bottom: 8px; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sobrescrição de Largura (Removida daqui, movida para a seção 4 - Elementos de Formulário Geral) */
+
+/*================================
+  6. COMPONENTE: BOTÕES
+================================*/
+
+/* Botões base (Limpar) */
+button.buttonLimpar,
+button.btn-limpar { /* Agrupamento de estilos idênticos */
+    background-color: rgb(190, 2, 2);
+    color: white;
+    padding: 10px 30px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+}
+
+/* Botões base (Adicionar/Salvar) */
+button.buttonAdd,
+button.buttonAddAluno { /* Agrupamento de estilos idênticos */
+    background-color: green;
+    color: white;
+    padding: 10px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+}
+
+/* Margens específicas do formulário de Alunos */
+button.buttonAddAluno,
+button.buttonLimpar {
+    margin: 5px;
+}
+
+/* Margem do botão Limpar da tabela (Exemplo: btn-limpar está com margin: 20px) */
+button.btn-limpar {
+    margin: 20px;
+}
+
+
+/*================================
+  7. COMPONENTE: TABELAS
+================================*/
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+th,
+td {
+    border: 2px solid #000000;
+    padding: 4px;
+    text-align: left;
+}
+
+tr.cabecalhoTabela {
+    background-color: #000000;
+    color: white;
+    font-weight: bold;
+}
+
+/* Coluna de Ações/Ajuste */
+th:last-child,
+td:last-child {
+    text-align: center;
+    width: 90px;
+}
+
+/* Estilos Condicionais */
+tr.aprovado {
+    background-color: rgb(174, 250, 174);
+}
+
+tr.reprovado {
+    background-color: rgb(243, 155, 155);
+}
